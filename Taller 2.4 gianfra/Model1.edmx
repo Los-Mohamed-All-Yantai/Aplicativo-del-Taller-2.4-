@@ -1,0 +1,770 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="BDGimnasioFitLifeModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="TAsistencias">
+          <Key>
+            <PropertyRef Name="IdAsistencia" />
+          </Key>
+          <Property Name="IdAsistencia" Type="char" MaxLength="4" Nullable="false" />
+          <Property Name="IdSocio" Type="char" MaxLength="4" Nullable="false" />
+          <Property Name="fecha" Type="date" Nullable="false" />
+          <Property Name="horaEntrada" Type="time" Precision="7" Nullable="false" />
+          <Property Name="horaSalida" Type="time" Precision="7" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TClasesGrupales">
+          <Key>
+            <PropertyRef Name="IdClase" />
+          </Key>
+          <Property Name="IdClase" Type="char" MaxLength="4" Nullable="false" />
+          <Property Name="nombreClase" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IdEntrenador" Type="char" MaxLength="4" Nullable="false" />
+          <Property Name="horario" Type="datetime" Nullable="false" />
+          <Property Name="cupo" Type="char" MaxLength="2" Nullable="false" />
+          <Property Name="sala" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TEntrenadores">
+          <Key>
+            <PropertyRef Name="IdEntrenador" />
+          </Key>
+          <Property Name="IdEntrenador" Type="char" MaxLength="4" Nullable="false" />
+          <Property Name="nombre" Type="varchar" MaxLength="60" Nullable="false" />
+          <Property Name="paterno" Type="varchar" MaxLength="60" Nullable="false" />
+          <Property Name="materno" Type="varchar" MaxLength="60" Nullable="false" />
+          <Property Name="especialidad" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="telefono" Type="char" MaxLength="9" Nullable="false" />
+          <Property Name="email" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="fechaContratacion" Type="date" Nullable="false" />
+          <Property Name="activo" Type="varchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TMembresias">
+          <Key>
+            <PropertyRef Name="IdMembresia" />
+          </Key>
+          <Property Name="IdMembresia" Type="char" MaxLength="4" Nullable="false" />
+          <Property Name="tipoMenbresia" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Precio" Type="decimal" Precision="8" Scale="2" Nullable="false" />
+          <Property Name="duracionDias" Type="int" Nullable="false" />
+          <Property Name="descripcion" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="TPagos">
+          <Key>
+            <PropertyRef Name="IdPago" />
+          </Key>
+          <Property Name="IdPago" Type="char" MaxLength="4" Nullable="false" />
+          <Property Name="IdSocio" Type="char" MaxLength="4" Nullable="false" />
+          <Property Name="monto" Type="decimal" Precision="8" Scale="2" Nullable="false" />
+          <Property Name="fechaPago" Type="date" Nullable="false" />
+          <Property Name="fechaVencimiento" Type="date" Nullable="false" />
+          <Property Name="metodoPago" Type="varchar" MaxLength="30" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TRutinas">
+          <Key>
+            <PropertyRef Name="IdRutina" />
+          </Key>
+          <Property Name="IdRutina" Type="char" MaxLength="4" Nullable="false" />
+          <Property Name="nombre" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="descripcion" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="nivelDificultad" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="duracion" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="IdEntrenador" Type="char" MaxLength="4" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TSocios">
+          <Key>
+            <PropertyRef Name="IdSocio" />
+          </Key>
+          <Property Name="IdSocio" Type="char" MaxLength="4" Nullable="false" />
+          <Property Name="nombre" Type="varchar" MaxLength="60" Nullable="false" />
+          <Property Name="paterno" Type="varchar" MaxLength="60" Nullable="false" />
+          <Property Name="materno" Type="varchar" MaxLength="60" Nullable="false" />
+          <Property Name="DNI" Type="char" MaxLength="8" Nullable="false" />
+          <Property Name="fechaNacimiento" Type="date" Nullable="false" />
+          <Property Name="sexo" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="email" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="telefono" Type="char" MaxLength="9" Nullable="false" />
+          <Property Name="direccion" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="fechaInscripcion" Type="date" Nullable="false" />
+          <Property Name="estado" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="FotoSocio" Type="varchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="TSociosClases">
+          <Key>
+            <PropertyRef Name="IdSocioClase" />
+          </Key>
+          <Property Name="IdSocioClase" Type="char" MaxLength="4" Nullable="false" />
+          <Property Name="IdSocio" Type="char" MaxLength="4" Nullable="false" />
+          <Property Name="IdClase" Type="char" MaxLength="4" Nullable="false" />
+          <Property Name="fechaReserva" Type="date" Nullable="false" />
+          <Property Name="asistio" Type="varchar" MaxLength="15" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TSociosMembresias">
+          <Key>
+            <PropertyRef Name="IdSocioMembresia" />
+          </Key>
+          <Property Name="IdSocioMembresia" Type="char" MaxLength="4" Nullable="false" />
+          <Property Name="IdSocio" Type="char" MaxLength="4" Nullable="false" />
+          <Property Name="IdMembresia" Type="char" MaxLength="4" Nullable="false" />
+          <Property Name="fechaInicio" Type="date" Nullable="false" />
+          <Property Name="fechaFin" Type="date" Nullable="false" />
+          <Property Name="formaPago" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="activo" Type="varchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TSociosRutinas">
+          <Key>
+            <PropertyRef Name="IdSocioRutina" />
+          </Key>
+          <Property Name="IdSocioRutina" Type="char" MaxLength="4" Nullable="false" />
+          <Property Name="IdSocio" Type="char" MaxLength="4" Nullable="false" />
+          <Property Name="IdRutina" Type="char" MaxLength="4" Nullable="false" />
+          <Property Name="fechaAsignacion" Type="date" Nullable="false" />
+          <Property Name="fechaInicio" Type="date" Nullable="false" />
+          <Property Name="estado" Type="varchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__TAsistenc__IdSoc__72C60C4A">
+          <End Role="TSocios" Type="Self.TSocios" Multiplicity="1" />
+          <End Role="TAsistencias" Type="Self.TAsistencias" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TSocios">
+              <PropertyRef Name="IdSocio" />
+            </Principal>
+            <Dependent Role="TAsistencias">
+              <PropertyRef Name="IdSocio" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TClasesGr__IdEnt__60A75C0F">
+          <End Role="TEntrenadores" Type="Self.TEntrenadores" Multiplicity="1" />
+          <End Role="TClasesGrupales" Type="Self.TClasesGrupales" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TEntrenadores">
+              <PropertyRef Name="IdEntrenador" />
+            </Principal>
+            <Dependent Role="TClasesGrupales">
+              <PropertyRef Name="IdEntrenador" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TPagos__IdSocio__75A278F5">
+          <End Role="TSocios" Type="Self.TSocios" Multiplicity="1" />
+          <End Role="TPagos" Type="Self.TPagos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TSocios">
+              <PropertyRef Name="IdSocio" />
+            </Principal>
+            <Dependent Role="TPagos">
+              <PropertyRef Name="IdSocio" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TRutinas__IdEntr__5441852A">
+          <End Role="TEntrenadores" Type="Self.TEntrenadores" Multiplicity="1" />
+          <End Role="TRutinas" Type="Self.TRutinas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TEntrenadores">
+              <PropertyRef Name="IdEntrenador" />
+            </Principal>
+            <Dependent Role="TRutinas">
+              <PropertyRef Name="IdEntrenador" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TSociosCl__IdCla__7A672E12">
+          <End Role="TClasesGrupales" Type="Self.TClasesGrupales" Multiplicity="1" />
+          <End Role="TSociosClases" Type="Self.TSociosClases" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TClasesGrupales">
+              <PropertyRef Name="IdClase" />
+            </Principal>
+            <Dependent Role="TSociosClases">
+              <PropertyRef Name="IdClase" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TSociosCl__IdSoc__797309D9">
+          <End Role="TSocios" Type="Self.TSocios" Multiplicity="1" />
+          <End Role="TSociosClases" Type="Self.TSociosClases" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TSocios">
+              <PropertyRef Name="IdSocio" />
+            </Principal>
+            <Dependent Role="TSociosClases">
+              <PropertyRef Name="IdSocio" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TSociosMe__IdMem__6B24EA82">
+          <End Role="TMembresias" Type="Self.TMembresias" Multiplicity="1" />
+          <End Role="TSociosMembresias" Type="Self.TSociosMembresias" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TMembresias">
+              <PropertyRef Name="IdMembresia" />
+            </Principal>
+            <Dependent Role="TSociosMembresias">
+              <PropertyRef Name="IdMembresia" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TSociosMe__IdSoc__6A30C649">
+          <End Role="TSocios" Type="Self.TSocios" Multiplicity="1" />
+          <End Role="TSociosMembresias" Type="Self.TSociosMembresias" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TSocios">
+              <PropertyRef Name="IdSocio" />
+            </Principal>
+            <Dependent Role="TSociosMembresias">
+              <PropertyRef Name="IdSocio" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TSociosRu__IdRut__6FE99F9F">
+          <End Role="TRutinas" Type="Self.TRutinas" Multiplicity="1" />
+          <End Role="TSociosRutinas" Type="Self.TSociosRutinas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TRutinas">
+              <PropertyRef Name="IdRutina" />
+            </Principal>
+            <Dependent Role="TSociosRutinas">
+              <PropertyRef Name="IdRutina" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TSociosRu__IdSoc__6EF57B66">
+          <End Role="TSocios" Type="Self.TSocios" Multiplicity="1" />
+          <End Role="TSociosRutinas" Type="Self.TSociosRutinas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TSocios">
+              <PropertyRef Name="IdSocio" />
+            </Principal>
+            <Dependent Role="TSociosRutinas">
+              <PropertyRef Name="IdSocio" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="BDGimnasioFitLifeModelStoreContainer">
+          <EntitySet Name="TAsistencias" EntityType="Self.TAsistencias" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TClasesGrupales" EntityType="Self.TClasesGrupales" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TEntrenadores" EntityType="Self.TEntrenadores" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TMembresias" EntityType="Self.TMembresias" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TPagos" EntityType="Self.TPagos" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TRutinas" EntityType="Self.TRutinas" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TSocios" EntityType="Self.TSocios" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TSociosClases" EntityType="Self.TSociosClases" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TSociosMembresias" EntityType="Self.TSociosMembresias" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TSociosRutinas" EntityType="Self.TSociosRutinas" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__TAsistenc__IdSoc__72C60C4A" Association="Self.FK__TAsistenc__IdSoc__72C60C4A">
+            <End Role="TSocios" EntitySet="TSocios" />
+            <End Role="TAsistencias" EntitySet="TAsistencias" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TClasesGr__IdEnt__60A75C0F" Association="Self.FK__TClasesGr__IdEnt__60A75C0F">
+            <End Role="TEntrenadores" EntitySet="TEntrenadores" />
+            <End Role="TClasesGrupales" EntitySet="TClasesGrupales" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TPagos__IdSocio__75A278F5" Association="Self.FK__TPagos__IdSocio__75A278F5">
+            <End Role="TSocios" EntitySet="TSocios" />
+            <End Role="TPagos" EntitySet="TPagos" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TRutinas__IdEntr__5441852A" Association="Self.FK__TRutinas__IdEntr__5441852A">
+            <End Role="TEntrenadores" EntitySet="TEntrenadores" />
+            <End Role="TRutinas" EntitySet="TRutinas" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TSociosCl__IdCla__7A672E12" Association="Self.FK__TSociosCl__IdCla__7A672E12">
+            <End Role="TClasesGrupales" EntitySet="TClasesGrupales" />
+            <End Role="TSociosClases" EntitySet="TSociosClases" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TSociosCl__IdSoc__797309D9" Association="Self.FK__TSociosCl__IdSoc__797309D9">
+            <End Role="TSocios" EntitySet="TSocios" />
+            <End Role="TSociosClases" EntitySet="TSociosClases" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TSociosMe__IdMem__6B24EA82" Association="Self.FK__TSociosMe__IdMem__6B24EA82">
+            <End Role="TMembresias" EntitySet="TMembresias" />
+            <End Role="TSociosMembresias" EntitySet="TSociosMembresias" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TSociosMe__IdSoc__6A30C649" Association="Self.FK__TSociosMe__IdSoc__6A30C649">
+            <End Role="TSocios" EntitySet="TSocios" />
+            <End Role="TSociosMembresias" EntitySet="TSociosMembresias" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TSociosRu__IdRut__6FE99F9F" Association="Self.FK__TSociosRu__IdRut__6FE99F9F">
+            <End Role="TRutinas" EntitySet="TRutinas" />
+            <End Role="TSociosRutinas" EntitySet="TSociosRutinas" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TSociosRu__IdSoc__6EF57B66" Association="Self.FK__TSociosRu__IdSoc__6EF57B66">
+            <End Role="TSocios" EntitySet="TSocios" />
+            <End Role="TSociosRutinas" EntitySet="TSociosRutinas" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="BDGimnasioFitLifeModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="TAsistencia">
+          <Key>
+            <PropertyRef Name="IdAsistencia" />
+          </Key>
+          <Property Name="IdAsistencia" Type="String" MaxLength="4" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="IdSocio" Type="String" MaxLength="4" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="fecha" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="horaEntrada" Type="Time" Nullable="false" Precision="7" />
+          <Property Name="horaSalida" Type="Time" Nullable="false" Precision="7" />
+          <NavigationProperty Name="TSocio" Relationship="Self.FK__TAsistenc__IdSoc__72C60C4A" FromRole="TAsistencias" ToRole="TSocios" />
+        </EntityType>
+        <EntityType Name="TClasesGrupale">
+          <Key>
+            <PropertyRef Name="IdClase" />
+          </Key>
+          <Property Name="IdClase" Type="String" MaxLength="4" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="nombreClase" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="IdEntrenador" Type="String" MaxLength="4" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="horario" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="cupo" Type="String" MaxLength="2" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="sala" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="TEntrenadore" Relationship="Self.FK__TClasesGr__IdEnt__60A75C0F" FromRole="TClasesGrupales" ToRole="TEntrenadores" />
+          <NavigationProperty Name="TSociosClases" Relationship="Self.FK__TSociosCl__IdCla__7A672E12" FromRole="TClasesGrupales" ToRole="TSociosClases" />
+        </EntityType>
+        <EntityType Name="TEntrenadore">
+          <Key>
+            <PropertyRef Name="IdEntrenador" />
+          </Key>
+          <Property Name="IdEntrenador" Type="String" MaxLength="4" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="nombre" Type="String" MaxLength="60" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="paterno" Type="String" MaxLength="60" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="materno" Type="String" MaxLength="60" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="especialidad" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="telefono" Type="String" MaxLength="9" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="fechaContratacion" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="activo" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="TClasesGrupales" Relationship="Self.FK__TClasesGr__IdEnt__60A75C0F" FromRole="TEntrenadores" ToRole="TClasesGrupales" />
+          <NavigationProperty Name="TRutinas" Relationship="Self.FK__TRutinas__IdEntr__5441852A" FromRole="TEntrenadores" ToRole="TRutinas" />
+        </EntityType>
+        <EntityType Name="TMembresia">
+          <Key>
+            <PropertyRef Name="IdMembresia" />
+          </Key>
+          <Property Name="IdMembresia" Type="String" MaxLength="4" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="tipoMenbresia" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Precio" Type="Decimal" Precision="8" Scale="2" Nullable="false" />
+          <Property Name="duracionDias" Type="Int32" Nullable="false" />
+          <Property Name="descripcion" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="TSociosMembresias" Relationship="Self.FK__TSociosMe__IdMem__6B24EA82" FromRole="TMembresias" ToRole="TSociosMembresias" />
+        </EntityType>
+        <EntityType Name="TPago">
+          <Key>
+            <PropertyRef Name="IdPago" />
+          </Key>
+          <Property Name="IdPago" Type="String" MaxLength="4" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="IdSocio" Type="String" MaxLength="4" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="monto" Type="Decimal" Precision="8" Scale="2" Nullable="false" />
+          <Property Name="fechaPago" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="fechaVencimiento" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="metodoPago" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="TSocio" Relationship="Self.FK__TPagos__IdSocio__75A278F5" FromRole="TPagos" ToRole="TSocios" />
+        </EntityType>
+        <EntityType Name="TRutina">
+          <Key>
+            <PropertyRef Name="IdRutina" />
+          </Key>
+          <Property Name="IdRutina" Type="String" MaxLength="4" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="nombre" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="descripcion" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="nivelDificultad" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="duracion" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="IdEntrenador" Type="String" MaxLength="4" FixedLength="true" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="TEntrenadore" Relationship="Self.FK__TRutinas__IdEntr__5441852A" FromRole="TRutinas" ToRole="TEntrenadores" />
+          <NavigationProperty Name="TSociosRutinas" Relationship="Self.FK__TSociosRu__IdRut__6FE99F9F" FromRole="TRutinas" ToRole="TSociosRutinas" />
+        </EntityType>
+        <EntityType Name="TSocio">
+          <Key>
+            <PropertyRef Name="IdSocio" />
+          </Key>
+          <Property Name="IdSocio" Type="String" MaxLength="4" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="nombre" Type="String" MaxLength="60" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="paterno" Type="String" MaxLength="60" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="materno" Type="String" MaxLength="60" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DNI" Type="String" MaxLength="8" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="fechaNacimiento" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="sexo" Type="String" MaxLength="1" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="telefono" Type="String" MaxLength="9" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="direccion" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="fechaInscripcion" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="estado" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FotoSocio" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="TAsistencias" Relationship="Self.FK__TAsistenc__IdSoc__72C60C4A" FromRole="TSocios" ToRole="TAsistencias" />
+          <NavigationProperty Name="TPagos" Relationship="Self.FK__TPagos__IdSocio__75A278F5" FromRole="TSocios" ToRole="TPagos" />
+          <NavigationProperty Name="TSociosClases" Relationship="Self.FK__TSociosCl__IdSoc__797309D9" FromRole="TSocios" ToRole="TSociosClases" />
+          <NavigationProperty Name="TSociosMembresias" Relationship="Self.FK__TSociosMe__IdSoc__6A30C649" FromRole="TSocios" ToRole="TSociosMembresias" />
+          <NavigationProperty Name="TSociosRutinas" Relationship="Self.FK__TSociosRu__IdSoc__6EF57B66" FromRole="TSocios" ToRole="TSociosRutinas" />
+        </EntityType>
+        <EntityType Name="TSociosClas">
+          <Key>
+            <PropertyRef Name="IdSocioClase" />
+          </Key>
+          <Property Name="IdSocioClase" Type="String" MaxLength="4" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="IdSocio" Type="String" MaxLength="4" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="IdClase" Type="String" MaxLength="4" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="fechaReserva" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="asistio" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="TClasesGrupale" Relationship="Self.FK__TSociosCl__IdCla__7A672E12" FromRole="TSociosClases" ToRole="TClasesGrupales" />
+          <NavigationProperty Name="TSocio" Relationship="Self.FK__TSociosCl__IdSoc__797309D9" FromRole="TSociosClases" ToRole="TSocios" />
+        </EntityType>
+        <EntityType Name="TSociosMembresia">
+          <Key>
+            <PropertyRef Name="IdSocioMembresia" />
+          </Key>
+          <Property Name="IdSocioMembresia" Type="String" MaxLength="4" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="IdSocio" Type="String" MaxLength="4" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="IdMembresia" Type="String" MaxLength="4" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="fechaInicio" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="fechaFin" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="formaPago" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="activo" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="TMembresia" Relationship="Self.FK__TSociosMe__IdMem__6B24EA82" FromRole="TSociosMembresias" ToRole="TMembresias" />
+          <NavigationProperty Name="TSocio" Relationship="Self.FK__TSociosMe__IdSoc__6A30C649" FromRole="TSociosMembresias" ToRole="TSocios" />
+        </EntityType>
+        <EntityType Name="TSociosRutina">
+          <Key>
+            <PropertyRef Name="IdSocioRutina" />
+          </Key>
+          <Property Name="IdSocioRutina" Type="String" MaxLength="4" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="IdSocio" Type="String" MaxLength="4" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="IdRutina" Type="String" MaxLength="4" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="fechaAsignacion" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="fechaInicio" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="estado" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="TRutina" Relationship="Self.FK__TSociosRu__IdRut__6FE99F9F" FromRole="TSociosRutinas" ToRole="TRutinas" />
+          <NavigationProperty Name="TSocio" Relationship="Self.FK__TSociosRu__IdSoc__6EF57B66" FromRole="TSociosRutinas" ToRole="TSocios" />
+        </EntityType>
+        <Association Name="FK__TAsistenc__IdSoc__72C60C4A">
+          <End Role="TSocios" Type="Self.TSocio" Multiplicity="1" />
+          <End Role="TAsistencias" Type="Self.TAsistencia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TSocios">
+              <PropertyRef Name="IdSocio" />
+            </Principal>
+            <Dependent Role="TAsistencias">
+              <PropertyRef Name="IdSocio" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TClasesGr__IdEnt__60A75C0F">
+          <End Role="TEntrenadores" Type="Self.TEntrenadore" Multiplicity="1" />
+          <End Role="TClasesGrupales" Type="Self.TClasesGrupale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TEntrenadores">
+              <PropertyRef Name="IdEntrenador" />
+            </Principal>
+            <Dependent Role="TClasesGrupales">
+              <PropertyRef Name="IdEntrenador" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TSociosCl__IdCla__7A672E12">
+          <End Role="TClasesGrupales" Type="Self.TClasesGrupale" Multiplicity="1" />
+          <End Role="TSociosClases" Type="Self.TSociosClas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TClasesGrupales">
+              <PropertyRef Name="IdClase" />
+            </Principal>
+            <Dependent Role="TSociosClases">
+              <PropertyRef Name="IdClase" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TRutinas__IdEntr__5441852A">
+          <End Role="TEntrenadores" Type="Self.TEntrenadore" Multiplicity="1" />
+          <End Role="TRutinas" Type="Self.TRutina" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TEntrenadores">
+              <PropertyRef Name="IdEntrenador" />
+            </Principal>
+            <Dependent Role="TRutinas">
+              <PropertyRef Name="IdEntrenador" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TSociosMe__IdMem__6B24EA82">
+          <End Role="TMembresias" Type="Self.TMembresia" Multiplicity="1" />
+          <End Role="TSociosMembresias" Type="Self.TSociosMembresia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TMembresias">
+              <PropertyRef Name="IdMembresia" />
+            </Principal>
+            <Dependent Role="TSociosMembresias">
+              <PropertyRef Name="IdMembresia" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TPagos__IdSocio__75A278F5">
+          <End Role="TSocios" Type="Self.TSocio" Multiplicity="1" />
+          <End Role="TPagos" Type="Self.TPago" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TSocios">
+              <PropertyRef Name="IdSocio" />
+            </Principal>
+            <Dependent Role="TPagos">
+              <PropertyRef Name="IdSocio" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TSociosRu__IdRut__6FE99F9F">
+          <End Role="TRutinas" Type="Self.TRutina" Multiplicity="1" />
+          <End Role="TSociosRutinas" Type="Self.TSociosRutina" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TRutinas">
+              <PropertyRef Name="IdRutina" />
+            </Principal>
+            <Dependent Role="TSociosRutinas">
+              <PropertyRef Name="IdRutina" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TSociosCl__IdSoc__797309D9">
+          <End Role="TSocios" Type="Self.TSocio" Multiplicity="1" />
+          <End Role="TSociosClases" Type="Self.TSociosClas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TSocios">
+              <PropertyRef Name="IdSocio" />
+            </Principal>
+            <Dependent Role="TSociosClases">
+              <PropertyRef Name="IdSocio" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TSociosMe__IdSoc__6A30C649">
+          <End Role="TSocios" Type="Self.TSocio" Multiplicity="1" />
+          <End Role="TSociosMembresias" Type="Self.TSociosMembresia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TSocios">
+              <PropertyRef Name="IdSocio" />
+            </Principal>
+            <Dependent Role="TSociosMembresias">
+              <PropertyRef Name="IdSocio" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TSociosRu__IdSoc__6EF57B66">
+          <End Role="TSocios" Type="Self.TSocio" Multiplicity="1" />
+          <End Role="TSociosRutinas" Type="Self.TSociosRutina" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TSocios">
+              <PropertyRef Name="IdSocio" />
+            </Principal>
+            <Dependent Role="TSociosRutinas">
+              <PropertyRef Name="IdSocio" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="BDGimnasioFitLifeEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="TAsistencias" EntityType="Self.TAsistencia" />
+          <EntitySet Name="TClasesGrupales" EntityType="Self.TClasesGrupale" />
+          <EntitySet Name="TEntrenadores" EntityType="Self.TEntrenadore" />
+          <EntitySet Name="TMembresias" EntityType="Self.TMembresia" />
+          <EntitySet Name="TPagos" EntityType="Self.TPago" />
+          <EntitySet Name="TRutinas" EntityType="Self.TRutina" />
+          <EntitySet Name="TSocios" EntityType="Self.TSocio" />
+          <EntitySet Name="TSociosClases" EntityType="Self.TSociosClas" />
+          <EntitySet Name="TSociosMembresias" EntityType="Self.TSociosMembresia" />
+          <EntitySet Name="TSociosRutinas" EntityType="Self.TSociosRutina" />
+          <AssociationSet Name="FK__TAsistenc__IdSoc__72C60C4A" Association="Self.FK__TAsistenc__IdSoc__72C60C4A">
+            <End Role="TSocios" EntitySet="TSocios" />
+            <End Role="TAsistencias" EntitySet="TAsistencias" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TClasesGr__IdEnt__60A75C0F" Association="Self.FK__TClasesGr__IdEnt__60A75C0F">
+            <End Role="TEntrenadores" EntitySet="TEntrenadores" />
+            <End Role="TClasesGrupales" EntitySet="TClasesGrupales" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TSociosCl__IdCla__7A672E12" Association="Self.FK__TSociosCl__IdCla__7A672E12">
+            <End Role="TClasesGrupales" EntitySet="TClasesGrupales" />
+            <End Role="TSociosClases" EntitySet="TSociosClases" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TRutinas__IdEntr__5441852A" Association="Self.FK__TRutinas__IdEntr__5441852A">
+            <End Role="TEntrenadores" EntitySet="TEntrenadores" />
+            <End Role="TRutinas" EntitySet="TRutinas" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TSociosMe__IdMem__6B24EA82" Association="Self.FK__TSociosMe__IdMem__6B24EA82">
+            <End Role="TMembresias" EntitySet="TMembresias" />
+            <End Role="TSociosMembresias" EntitySet="TSociosMembresias" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TPagos__IdSocio__75A278F5" Association="Self.FK__TPagos__IdSocio__75A278F5">
+            <End Role="TSocios" EntitySet="TSocios" />
+            <End Role="TPagos" EntitySet="TPagos" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TSociosRu__IdRut__6FE99F9F" Association="Self.FK__TSociosRu__IdRut__6FE99F9F">
+            <End Role="TRutinas" EntitySet="TRutinas" />
+            <End Role="TSociosRutinas" EntitySet="TSociosRutinas" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TSociosCl__IdSoc__797309D9" Association="Self.FK__TSociosCl__IdSoc__797309D9">
+            <End Role="TSocios" EntitySet="TSocios" />
+            <End Role="TSociosClases" EntitySet="TSociosClases" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TSociosMe__IdSoc__6A30C649" Association="Self.FK__TSociosMe__IdSoc__6A30C649">
+            <End Role="TSocios" EntitySet="TSocios" />
+            <End Role="TSociosMembresias" EntitySet="TSociosMembresias" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TSociosRu__IdSoc__6EF57B66" Association="Self.FK__TSociosRu__IdSoc__6EF57B66">
+            <End Role="TSocios" EntitySet="TSocios" />
+            <End Role="TSociosRutinas" EntitySet="TSociosRutinas" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="BDGimnasioFitLifeModelStoreContainer" CdmEntityContainer="BDGimnasioFitLifeEntities">
+          <EntitySetMapping Name="TAsistencias">
+            <EntityTypeMapping TypeName="BDGimnasioFitLifeModel.TAsistencia">
+              <MappingFragment StoreEntitySet="TAsistencias">
+                <ScalarProperty Name="IdAsistencia" ColumnName="IdAsistencia" />
+                <ScalarProperty Name="IdSocio" ColumnName="IdSocio" />
+                <ScalarProperty Name="fecha" ColumnName="fecha" />
+                <ScalarProperty Name="horaEntrada" ColumnName="horaEntrada" />
+                <ScalarProperty Name="horaSalida" ColumnName="horaSalida" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TClasesGrupales">
+            <EntityTypeMapping TypeName="BDGimnasioFitLifeModel.TClasesGrupale">
+              <MappingFragment StoreEntitySet="TClasesGrupales">
+                <ScalarProperty Name="IdClase" ColumnName="IdClase" />
+                <ScalarProperty Name="nombreClase" ColumnName="nombreClase" />
+                <ScalarProperty Name="IdEntrenador" ColumnName="IdEntrenador" />
+                <ScalarProperty Name="horario" ColumnName="horario" />
+                <ScalarProperty Name="cupo" ColumnName="cupo" />
+                <ScalarProperty Name="sala" ColumnName="sala" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TEntrenadores">
+            <EntityTypeMapping TypeName="BDGimnasioFitLifeModel.TEntrenadore">
+              <MappingFragment StoreEntitySet="TEntrenadores">
+                <ScalarProperty Name="IdEntrenador" ColumnName="IdEntrenador" />
+                <ScalarProperty Name="nombre" ColumnName="nombre" />
+                <ScalarProperty Name="paterno" ColumnName="paterno" />
+                <ScalarProperty Name="materno" ColumnName="materno" />
+                <ScalarProperty Name="especialidad" ColumnName="especialidad" />
+                <ScalarProperty Name="telefono" ColumnName="telefono" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="fechaContratacion" ColumnName="fechaContratacion" />
+                <ScalarProperty Name="activo" ColumnName="activo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TMembresias">
+            <EntityTypeMapping TypeName="BDGimnasioFitLifeModel.TMembresia">
+              <MappingFragment StoreEntitySet="TMembresias">
+                <ScalarProperty Name="IdMembresia" ColumnName="IdMembresia" />
+                <ScalarProperty Name="tipoMenbresia" ColumnName="tipoMenbresia" />
+                <ScalarProperty Name="Precio" ColumnName="Precio" />
+                <ScalarProperty Name="duracionDias" ColumnName="duracionDias" />
+                <ScalarProperty Name="descripcion" ColumnName="descripcion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TPagos">
+            <EntityTypeMapping TypeName="BDGimnasioFitLifeModel.TPago">
+              <MappingFragment StoreEntitySet="TPagos">
+                <ScalarProperty Name="IdPago" ColumnName="IdPago" />
+                <ScalarProperty Name="IdSocio" ColumnName="IdSocio" />
+                <ScalarProperty Name="monto" ColumnName="monto" />
+                <ScalarProperty Name="fechaPago" ColumnName="fechaPago" />
+                <ScalarProperty Name="fechaVencimiento" ColumnName="fechaVencimiento" />
+                <ScalarProperty Name="metodoPago" ColumnName="metodoPago" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TRutinas">
+            <EntityTypeMapping TypeName="BDGimnasioFitLifeModel.TRutina">
+              <MappingFragment StoreEntitySet="TRutinas">
+                <ScalarProperty Name="IdRutina" ColumnName="IdRutina" />
+                <ScalarProperty Name="nombre" ColumnName="nombre" />
+                <ScalarProperty Name="descripcion" ColumnName="descripcion" />
+                <ScalarProperty Name="nivelDificultad" ColumnName="nivelDificultad" />
+                <ScalarProperty Name="duracion" ColumnName="duracion" />
+                <ScalarProperty Name="IdEntrenador" ColumnName="IdEntrenador" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TSocios">
+            <EntityTypeMapping TypeName="BDGimnasioFitLifeModel.TSocio">
+              <MappingFragment StoreEntitySet="TSocios">
+                <ScalarProperty Name="IdSocio" ColumnName="IdSocio" />
+                <ScalarProperty Name="nombre" ColumnName="nombre" />
+                <ScalarProperty Name="paterno" ColumnName="paterno" />
+                <ScalarProperty Name="materno" ColumnName="materno" />
+                <ScalarProperty Name="DNI" ColumnName="DNI" />
+                <ScalarProperty Name="fechaNacimiento" ColumnName="fechaNacimiento" />
+                <ScalarProperty Name="sexo" ColumnName="sexo" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="telefono" ColumnName="telefono" />
+                <ScalarProperty Name="direccion" ColumnName="direccion" />
+                <ScalarProperty Name="fechaInscripcion" ColumnName="fechaInscripcion" />
+                <ScalarProperty Name="estado" ColumnName="estado" />
+                <ScalarProperty Name="FotoSocio" ColumnName="FotoSocio" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TSociosClases">
+            <EntityTypeMapping TypeName="BDGimnasioFitLifeModel.TSociosClas">
+              <MappingFragment StoreEntitySet="TSociosClases">
+                <ScalarProperty Name="IdSocioClase" ColumnName="IdSocioClase" />
+                <ScalarProperty Name="IdSocio" ColumnName="IdSocio" />
+                <ScalarProperty Name="IdClase" ColumnName="IdClase" />
+                <ScalarProperty Name="fechaReserva" ColumnName="fechaReserva" />
+                <ScalarProperty Name="asistio" ColumnName="asistio" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TSociosMembresias">
+            <EntityTypeMapping TypeName="BDGimnasioFitLifeModel.TSociosMembresia">
+              <MappingFragment StoreEntitySet="TSociosMembresias">
+                <ScalarProperty Name="IdSocioMembresia" ColumnName="IdSocioMembresia" />
+                <ScalarProperty Name="IdSocio" ColumnName="IdSocio" />
+                <ScalarProperty Name="IdMembresia" ColumnName="IdMembresia" />
+                <ScalarProperty Name="fechaInicio" ColumnName="fechaInicio" />
+                <ScalarProperty Name="fechaFin" ColumnName="fechaFin" />
+                <ScalarProperty Name="formaPago" ColumnName="formaPago" />
+                <ScalarProperty Name="activo" ColumnName="activo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TSociosRutinas">
+            <EntityTypeMapping TypeName="BDGimnasioFitLifeModel.TSociosRutina">
+              <MappingFragment StoreEntitySet="TSociosRutinas">
+                <ScalarProperty Name="IdSocioRutina" ColumnName="IdSocioRutina" />
+                <ScalarProperty Name="IdSocio" ColumnName="IdSocio" />
+                <ScalarProperty Name="IdRutina" ColumnName="IdRutina" />
+                <ScalarProperty Name="fechaAsignacion" ColumnName="fechaAsignacion" />
+                <ScalarProperty Name="fechaInicio" ColumnName="fechaInicio" />
+                <ScalarProperty Name="estado" ColumnName="estado" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Ninguno" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
